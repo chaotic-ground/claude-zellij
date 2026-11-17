@@ -38,11 +38,21 @@ section for the mechanics. This skill adds the order and the check.
    Wait for the reply. Do not poll; the reply arrives as a message.
 4. If it names something left, do not close. Tell the user what is left
    and stop.
-5. If it says yes, exit and close as the `zellij` skill describes:
-   `/exit`, Enter, wait for "Resume this session with:", then
-   `close-pane`.
-6. Report to the user in one or two lines: that it is closed, the reason
-   it was safe, and the resume command from the screen.
+5. If it says yes, read the pane again with `dump-screen --ansi` before
+   typing anything. The dump from step 2 is stale: it was taken before
+   the session answered. Check two things on the fresh dump:
+   - The session's last message in the pane. The one-line reply sent
+     to you is not the whole answer; the session often writes more in
+     its own pane (what it moved where, what to pick up later). Pass
+     anything the user needs into the report in step 7.
+   - The prompt box, as in step 2. The user may have started typing
+     since then, and the session may still be finishing its turn (the
+     status line shows "esc to interrupt"). Wait for an idle prompt.
+6. Exit and close as the `zellij` skill describes: `/exit`, Enter, wait
+   for "Resume this session with:", then `close-pane`.
+7. Report to the user in one or two lines: that it is closed, the reason
+   it was safe, anything from the session's last message the user needs,
+   and the resume command from the screen.
 
 If the session does not answer (it exited, or it holds the message for
 its user's approval), tell the user and leave the pane open.
