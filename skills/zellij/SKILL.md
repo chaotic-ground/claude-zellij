@@ -159,8 +159,12 @@ look at the line after `❯`:
 zellij action dump-screen --pane-id "$id" --ansi | tail -n 5
 ```
 
-- A suggestion is drawn faint: SGR 2, `ESC[2m`, just before the text.
-- A draft the user typed has no `ESC[2m`.
+- A suggestion has a style sequence between `❯ ` and the text. Look for
+  a foreground colour (`ESC[38;…m`, for example `ESC[38;2;95;95;95m`,
+  RGB grey) or faint (`ESC[2m`). Claude Code 2.1.353 draws it in grey
+  and then resets faint (`ESC[22m`), so do not rely on `ESC[2m` alone.
+- A draft the user typed has no style sequence: the text follows `❯ `
+  directly, as in `ESC[m❯ draft text`.
 - An empty box is not blank either: the line after `❯` holds a
   non-breaking space (U+00A0, bytes `c2 a0`), so a regex such as `❯ *$`
   misses it. Use `grep -P '^❯[ \x{a0}]*$'`.
